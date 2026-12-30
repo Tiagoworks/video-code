@@ -1,8 +1,8 @@
 # Estilo Vox, vídeos Dark/Faceless, mapas animados e engenharia reversa
 
-**Quando usar esta referência:** ao transformar um roteiro Dark/Faceless (incluindo saídas da skill `roteiros-de-video-curto`) em vídeo programático estilo Vox/documental, animar mapas geográficos, converter um print de referência em motion ou extrair o ritmo visual de um vídeo de referência sem desperdiçar tokens.
+**Quando usar esta referência:** ao transformar um roteiro Dark/Faceless (incluindo saídas da skill `roteiro-curto`) em vídeo programático estilo Vox/documental, animar mapas geográficos, converter um print de referência em motion ou extrair o ritmo visual de um vídeo de referência sem desperdiçar tokens.
 
-## Ponte direta com `roteiros-de-video-curto` (Tabela de tradução)
+## Ponte direta com `roteiro-curto` (Tabela de tradução)
 
 Quando receber um roteiro decupado em 5 colunas (`Tempo | Fala | Texto na Tela | Visual/B-Roll | Áudio/SFX`), mapeie cada marcação diretamente para um componente determinístico na timeline:
 
@@ -10,7 +10,7 @@ Quando receber um roteiro decupado em 5 colunas (`Tempo | Fala | Texto na Tela |
 | :--- | :--- | :--- |
 | `[POP-UP/MSG]` | Balão de notificação, card de WhatsApp/iMessage, alerta ou etiqueta de dado com entrada elástica (`back.out(1.4)`) | HTML/CSS + GSAP (ou overlay transparente ProRes 4444) |
 | `[SVG/MOTION]` | Ícone vetorial, gráfico de barras/linha, seta desenhada em CSS (`stroke-dashoffset`) ou stickman/esquema animado | SVG inline + CSS/GSAP determinístico |
-| `[BLENDER 3D]` | Objeto 3D rotacionando, câmera em órbita ou metáfora espacial renderizada como clipe `.mp4`/`.mov` alpha e composta na timeline | Blender `bpy`/MCP (`references/sub/video-3d-blender-python-mcp.md`) |
+| `[BLENDER 3D]` | Objeto 3D rotacionando, câmera em órbita ou metáfora espacial renderizada como clipe `.mp4`/`.mov` alpha e composta na timeline | Blender `bpy`/MCP (`references/video-3d-blender-python-mcp.md`) |
 | `[CENA CITADA]` | Recorte de vídeo, print de notícia, trecho de documento ou foto com marca-texto animado (`clip-path: inset(...)`) e moldura documental | `<video>` servido via HTTP `Range` ou `<img>` + zoom suave GSAP |
 | `[SFX: ...]` | Efeito sonoro local (`whoosh`, `pop`, `clique`, `teclado`) disparado exatamente no timestamp `t` da entrada visual | Pasta local de SFX + `adelay` no FFmpeg (`references/audio-tts-e-legendas-ass.md`) |
 

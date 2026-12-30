@@ -4,6 +4,14 @@
 
 **Quando usar esta referência:** ao montar composição determinística HTML/CSS/JS/GSAP, captura headless em Playwright, codificação FFmpeg (MP4 BT.709, overlays transparentes ProRes 4444/WebM alpha, GIF com loop count, timeline OpenTimelineIO) ou auditoria obrigatória com `ffprobe`.
 
+## Sumário
+- Regras agnósticas de determinismo Web e GSAP
+- Contrato de cena determinística, WebGL e Canvas 2D
+- Resoluções, taxas de quadros e safe zones 9:16
+- Captura em Chrome headless (Playwright) e envio ao FFmpeg
+- Loop enxuto de QA pré-render e validação pós-render com ffprobe
+- Checklist de validação antes de entregar
+
 ## Regras agnósticas de determinismo Web e GSAP
 
 Qualquer variação ligada ao relógio do sistema ou à rede produz quadros inconsistentes entre execuções. Siga estas regras em toda composição:
@@ -212,15 +220,3 @@ Antes de entregar, confirme e corrija se faltar:
 3. Configure o FFmpeg com `-start_number 0` (em disco) ou `image2pipe`, filtro `pad` para dimensões pares, `-pix_fmt yuv420p` (ou `yuva420p`/`yuva444p10le` com `alpha_mode="1"` para transparência), `-movflags +faststart`, tags BT.709, `loudnorm=I=-14:TP=-1.5:LRA=11` e `-t` com `apad`.
 4. Em vídeos `9:16`, respeite as safe zones de `1080x1920` e aprove o loop de QA (contact sheet + rascunho 15 fps) antes do render final.
 5. Execute o comando `ffprobe` acima e entregue o resumo literal dos metadados confirmando resolução, `fps`, `pix_fmt`, `color_space` e duração real.
-
-## Sub-referências (aprofundamento)
-
-Carregue sob demanda apenas quando a tarefa exigir motor 3D, Manim, migração ou render remoto:
-
-| Sub-referência | Quando abrir |
-| :--- | :--- |
-| `references/sub/video-3d-blender-python-mcp.md` | Cenas e animações 3D reais via Blender Python (`bpy`) ou Blender MCP. |
-| `references/sub/video-3d-threejs-e-shaders.md` | Shaders GLSL ou 3D WebGL2/WebGPU offline com Three.js. |
-| `references/sub/videos-matematicos-manim.md` | Animações matemáticas, provas visuais e gráficos didáticos com ManimCE. |
-| `references/sub/migracao-remotion-e-licenca.md` | Migração de projetos React/Remotion ou dúvidas sobre licença Remotion. |
-| `references/sub/renderizacao-mcp-remota.md` | Delegação confirmada de render pesado para servidor MCP remoto. |
